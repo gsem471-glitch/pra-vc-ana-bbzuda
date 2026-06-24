@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Por Que Eu Te Amo ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ff7eb3);
+min-height:100vh;
+overflow:hidden;
+color:white;
+}
+
+.screen{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+transition:.7s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:translateY(30px);
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:25px;
+max-width:800px;
+width:100%;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+button{
+margin-top:25px;
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4d88;
+font-weight:bold;
+cursor:pointer;
+font-size:1rem;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.motivo{
+margin-top:20px;
+font-size:1.3rem;
+min-height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.counter{
+margin-top:10px;
+opacity:.8;
+}
+
+.letter{
+line-height:2;
+font-size:1.2rem;
+}
+
+.cursor{
+border-right:3px solid white;
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{ border-color:transparent; }
+}
+
+.heart{
+position:fixed;
+top:-20px;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<section class="screen" id="screen1">
+<h1>❤️ Por Que Eu amo vc?</h1>
+
+<p>ontem eu perguntei pra vc hj eu vou falar pq eu amo vc.</p>
+
+<button onclick="nextScreen(1,2)">Continuar ❤️</button>
+</section>
+
+<!-- TELA 2 -->
+<section class="screen hidden" id="screen2">
+<div class="card">
+<h2 id="typing" class="cursor"></h2>
+
+<button id="btnStart" style="display:none;" onclick="nextScreen(2,3)">
+Descobrir ❤️
+</button>
+</div>
+</section>
+
+<!-- TELA 3 -->
+<section class="screen hidden" id="screen3">
+<div class="card">
+<h2>💌 Motivos</h2>
+
+<div class="motivo" id="motivo">Clique para descobrir ❤️</div>
+
+<div class="counter" id="contador">0 motivos descobertos</div>
+
+<button onclick="showReason()">Descobrir ❤️</button>
+</div>
+</section>
+
+<!-- TELA FINAL -->
+<section class="screen hidden" id="screen4">
+<div class="card" id="finalCard">
+
+<h2>❤️ Carta Final ❤️</h2>
+
+<div class="letter">
+
+Entre mais de 8 bilhões de pessoas no mundo...<br><br>
+
+eu poderia ter cruzado com qualquer alguém.<br><br>
+
+Mas foi você.<br><br>
+
+Não foi acaso. Não foi sorte.<br><br>
+
+Foi escolha.<br><br>
+
+Eu não te amo apenas pelo que você é...<br><br>
+
+eu te amo por tudo o que você desperta em mim.<br><br>
+
+Você me fez enxergar o amor de um jeito diferente.<br><br>
+
+Me fez querer ser melhor.<br><br>
+
+Me fez sentir coisas que eu nunca tinha sentido antes.<br><br>
+
+E entre todas as pessoas do mundo...<br><br>
+
+eu continuo escolhendo você.<br><br>
+
+Hoje. Amanhã. E todos os dias.<br><br>
+
+<b>Porque foi você que eu escolhi amar. ❤️</b>
+
+<br><br><br>
+
+E se um dia você duvidar disso...<br><br>
+
+lembra que eu não preciso de motivos para te amar.<br><br>
+
+eu só preciso de você.<br><br>
+
+<br><br>
+
+<b>Você é meu “certo” no meio de tudo que poderia dar errado.</b>
+
+<br><br><br>
+
+💖 Fim... ou talvez o começo de tudo.
+</div>
+
+</div>
+</section>
+
+<script>
+
+function nextScreen(from,to){
+document.getElementById("screen"+from).classList.add("hidden");
+document.getElementById("screen"+to).classList.remove("hidden");
+
+if(to===2) startTyping();
+if(to===4) startHearts();
+}
+
+/* TEXTO INICIAL */
+const introText =
+"Existem mais de 8 bilhões de pessoas no mundo... e mesmo assim, meu coração escolheu você. ❤️";
+
+function startTyping(){
+
+const target=document.getElementById("typing");
+
+let i=0;
+
+function type(){
+if(i<introText.length){
+target.innerHTML+=introText.charAt(i);
+i++;
+setTimeout(type,45);
+}else{
+target.classList.remove("cursor");
+document.getElementById("btnStart").style.display="inline-block";
+}
+}
+
+type();
+}
+
+/* MOTIVOS */
+const reasons=[
+"Porque vc me faz rir todo dia.",
+"Porque você me faz feliz.",
+"Porque você me entende.",
+"Porque você é única pra mim.",
+"Porque eu gosto de você do jeito que você é.",
+"Porque você me faz querer ser melhor.",
+"Porque eu me sinto bem com você.",
+"Porque você é meu lugar seguro.",
+"Porque você faz tudo valer a pena.",
+"Porque eu escolho você todos os dias."
+];
+
+let used=[];
+
+function showReason(){
+
+if(used.length===reasons.length){
+nextScreen(3,4);
+return;
+}
+
+let r;
+do{
+r=Math.floor(Math.random()*reasons.length);
+}while(used.includes(r));
+
+used.push(r);
+
+document.getElementById("motivo").innerHTML = reasons[r];
+document.getElementById("contador").innerHTML =
+`${used.length}/${reasons.length} motivos descobertos`;
+}
+
+/* CORAÇÕES + SCROLL AUTOMÁTICO */
+function startHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animationDuration=(Math.random()*4+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+},200);
+
+/* AUTO SCROLL */
+setTimeout(()=>{
+
+let y=0;
+
+setInterval(()=>{
+y+=1.5;
+window.scrollTo(0,y);
+},20);
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
